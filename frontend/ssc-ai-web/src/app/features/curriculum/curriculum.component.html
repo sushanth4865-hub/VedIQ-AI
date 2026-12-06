@@ -1,0 +1,63 @@
+<section class="curriculum-page">
+  <div class="curriculum-container">
+
+    <div class="curriculum-intro">
+      <span class="eyebrow">ANDHRA PRADESH SSC</span>
+
+      <h1>Class 10 Curriculum</h1>
+
+      <p>
+        Explore your subjects, understand concepts visually,
+        and strengthen your knowledge one lesson at a time.
+      </p>
+    </div>
+
+    <section class="subjects-section">
+
+      <div class="section-heading">
+        <h2>Explore Subjects</h2>
+        <p>Select a subject to start learning.</p>
+      </div>
+
+      <div class="subjects-toolbar">
+
+        <label class="availability-filter">
+
+          <input
+            #availabilityFilter
+            type="checkbox"
+            [checked]="onlyAvailable()"
+            (change)="onlyAvailable.set(availabilityFilter.checked)"
+          />
+
+          <span>Show only available subjects</span>
+
+        </label>
+
+        <span class="subject-count" aria-live="polite">
+          Showing {{ visibleSubjectsCount() }}
+          of {{ subjects.length }} subjects
+        </span>
+
+      </div>
+
+      <div class="subjects-grid">
+
+        @for (subject of filteredSubjects(); track subject.id) {
+
+          <app-subject-card [subject]="subject" />
+
+        } @empty {
+
+          <p class="empty-state">
+            No subjects match your current filter.
+          </p>
+
+        }
+
+      </div>
+
+    </section>
+
+  </div>
+</section>

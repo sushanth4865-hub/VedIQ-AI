@@ -1,0 +1,39 @@
+<article
+  class="subject-card"
+  [class.coming-soon]="!subject().available">
+
+  <span class="subject-icon">
+    {{ subject().icon }}
+  </span>
+
+  <span class="subject-category">
+    {{ subject().category }}
+  </span>
+
+  <h3>{{ subject().name }}</h3>
+
+  <p>{{ subject().description }}</p>
+
+  <div class="subject-footer">
+
+    @if (subject().available) {
+
+      <span class="availability">
+        Available
+      </span>
+
+      <span class="subject-action">
+        Explore subject →
+      </span>
+
+    } @else {
+
+      <span class="availability">
+        Coming soon
+      </span>
+
+    }
+
+  </div>
+
+</article>

@@ -8,5 +8,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/home/home.component')
         .then((module) => module.HomeComponent)
+  },
+  {
+    path: 'curriculum',
+    title: 'Class 10 Curriculum | VedIQ AI',
+    loadComponent: () =>
+      import('./features/curriculum/curriculum.component')
+        .then((module) => module.CurriculumComponent)
   }
 ];
