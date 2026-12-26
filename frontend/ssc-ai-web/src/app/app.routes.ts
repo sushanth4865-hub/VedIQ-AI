@@ -15,5 +15,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/curriculum/curriculum.component')
         .then((module) => module.CurriculumComponent)
+  },
+  {
+    path: 'curriculum/:subjectId',
+    title: 'Chapters | VedIQ AI',
+    loadComponent: () =>
+      import('./features/curriculum/chapters/chapters.component')
+        .then((module) => module.ChaptersComponent)
   }
 ];

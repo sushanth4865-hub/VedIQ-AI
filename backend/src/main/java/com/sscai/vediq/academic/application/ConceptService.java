@@ -20,7 +20,7 @@ public class ConceptService {
 
         Concept concept = conceptRepository.findById(conceptId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
+                        new NotFoundException(
                                 "Concept not found: " + conceptId
                         )
                 );

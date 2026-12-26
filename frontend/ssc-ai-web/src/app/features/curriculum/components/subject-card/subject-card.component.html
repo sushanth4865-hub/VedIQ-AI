@@ -22,9 +22,12 @@
         Available
       </span>
 
-      <span class="subject-action">
+      <a
+        class="subject-action"
+        [routerLink]="['/curriculum', subject().id]"
+        [attr.aria-label]="'Explore ' + subject().name">
         Explore subject →
-      </span>
+      </a>
 
     } @else {
 

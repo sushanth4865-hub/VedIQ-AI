@@ -7,6 +7,7 @@
 .subject-card {
   display: flex;
   flex-direction: column;
+  position: relative;
   box-sizing: border-box;
   height: 100%;
   padding: 28px;
@@ -94,6 +95,15 @@
   color: var(--color-primary);
   font-size: 0.85rem;
   font-weight: 600;
+  text-decoration: none;
+
+  // stretches the link over the card, so the whole card is clickable
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+  }
 }
 
 .coming-soon {

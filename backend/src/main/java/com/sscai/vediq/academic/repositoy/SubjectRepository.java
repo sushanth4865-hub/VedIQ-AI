@@ -9,4 +9,6 @@ public interface SubjectRepository extends JpaRepository<Subject, Long> {
     List<Subject> findByGradeIdAndActiveTrueOrderByDisplayOrderAscIdAsc(
             Long gradeId
     );
+
+    boolean existsByIdAndActiveTrue(Long id);
 }
