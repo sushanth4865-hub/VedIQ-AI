@@ -1,0 +1,45 @@
+<section class="chapters-page">
+  <div class="chapters-container">
+
+    <a class="back-link" routerLink="/curriculum">← All subjects</a>
+
+    <h1>Chapters</h1>
+
+    @let current = state();
+
+    @switch (current.status) {
+
+      @case ('loading') {
+        <p class="message" role="status">Loading chapters...</p>
+      }
+
+      @case ('not-found') {
+        <p class="message" role="alert">We could not find that subject.</p>
+      }
+
+      @case ('error') {
+        <p class="message" role="alert">
+          We could not load the chapters. Please refresh the page.
+        </p>
+      }
+
+      @case ('loaded') {
+        <ol class="chapter-list">
+          @for (chapter of current.chapters; track chapter.id) {
+            <li class="chapter">
+              <span class="chapter-number">Chapter {{ chapter.chapterNumber }}</span>
+              <h2>{{ chapter.title }}</h2>
+              @if (chapter.description) {
+                <p>{{ chapter.description }}</p>
+              }
+            </li>
+          } @empty {
+            <li class="message">Chapters are coming soon.</li>
+          }
+        </ol>
+      }
+
+    }
+
+  </div>
+</section>

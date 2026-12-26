@@ -4,6 +4,7 @@ import { Observable, map, throwError } from 'rxjs';
 
 import { API_BASE_URL } from '../../../core/config/api.config';
 import { toSubject } from '../mappers/subject.mapper';
+import type { Chapter } from '../models/chapter.model';
 import type { SubjectResponse } from '../models/subject-response.model';
 import type { Subject } from '../models/subject.model';
 
@@ -24,5 +25,14 @@ export class CurriculumService {
     return this.http
       .get<SubjectResponse[]>(`${this.apiBaseUrl}/grades/${gradeId}/subjects`)
       .pipe(map(responses => responses.map(toSubject)));
+  }
+
+  getChapters(subjectId: number): Observable<readonly Chapter[]> {
+    if (!Number.isSafeInteger(subjectId) || subjectId <= 0) {
+      return throwError(() => new Error(`Invalid subject id: ${subjectId}`));
+    }
+
+    return this.http
+      .get<Chapter[]>(`${this.apiBaseUrl}/subjects/${subjectId}/chapters`);
   }
 }
