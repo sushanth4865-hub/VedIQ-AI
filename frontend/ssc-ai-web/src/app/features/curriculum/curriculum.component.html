@@ -19,43 +19,61 @@
         <p>Select a subject to start learning.</p>
       </div>
 
-      <div class="subjects-toolbar">
+      @switch (state().status) {
 
-        <label class="availability-filter">
+        @case ('loading') {
+          <p class="empty-state" role="status">Loading subjects...</p>
+        }
 
-          <input
-            #availabilityFilter
-            type="checkbox"
-            [checked]="onlyAvailable()"
-            (change)="onlyAvailable.set(availabilityFilter.checked)"
-          />
-
-          <span>Show only available subjects</span>
-
-        </label>
-
-        <span class="subject-count" aria-live="polite">
-          Showing {{ visibleSubjectsCount() }}
-          of {{ subjects.length }} subjects
-        </span>
-
-      </div>
-
-      <div class="subjects-grid">
-
-        @for (subject of filteredSubjects(); track subject.id) {
-
-          <app-subject-card [subject]="subject" />
-
-        } @empty {
-
-          <p class="empty-state">
-            No subjects match your current filter.
+        @case ('error') {
+          <p class="empty-state" role="alert">
+            We could not load the subjects. Please refresh the page.
           </p>
+        }
+
+        @case ('loaded') {
+
+        <div class="subjects-toolbar">
+
+          <label class="availability-filter">
+
+            <input
+              #availabilityFilter
+              type="checkbox"
+              [checked]="onlyAvailable()"
+              (change)="onlyAvailable.set(availabilityFilter.checked)"
+            />
+
+            <span>Show only available subjects</span>
+
+          </label>
+
+          <span class="subject-count" aria-live="polite">
+            Showing {{ visibleSubjectsCount() }}
+            of {{ subjects().length }} subjects
+          </span>
+
+        </div>
+
+        <div class="subjects-grid">
+
+          @for (subject of filteredSubjects(); track subject.id) {
+
+            <app-subject-card [subject]="subject" />
+
+          } @empty {
+
+            <p class="empty-state">
+              No subjects match your current filter.
+            </p>
+
+          }
+
+        </div>
 
         }
 
-      </div>
+      }
 
     </section>
 
