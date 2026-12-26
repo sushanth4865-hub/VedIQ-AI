@@ -34,6 +34,15 @@ public class Subject {
     @Column(nullable = false)
     private boolean active = true;
 
+    @Column(name = "available", nullable = false)
+    private boolean available;
+
+    @Column(name = "display_order", nullable = false)
+    private int displayOrder;
+
+    @Column(name = "category", nullable = false, length = 50)
+    private String category;
+
     protected Subject() {
     }
 
@@ -66,5 +75,17 @@ public class Subject {
 
     public boolean isActive() {
         return active;
+    }
+
+    public boolean isAvailable() {
+        return available;
+    }
+
+    public int getDisplayOrder() {
+        return displayOrder;
+    }
+
+    public String getCategory() {
+        return category;
     }
 }

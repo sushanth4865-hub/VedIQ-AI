@@ -1,9 +1,9 @@
-package com.sscai.platform.academic.web;
+package com.sscai.vediq.academic.web;
 
-import com.sscai.platform.academic.application.ConceptService;
-import com.sscai.platform.academic.application.LessonService;
-import com.sscai.platform.academic.application.ConceptCatalogService;
+import com.sscai.vediq.academic.application.ConceptService;
+import com.sscai.vediq.academic.application.LessonService;
 import org.springframework.web.bind.annotation.*;
+import com.sscai.vediq.academic.web.*;
 
 import java.util.List;
 
@@ -13,24 +13,22 @@ public class ConceptController {
 
     private final ConceptService conceptService;
     private final LessonService lessonService;
-    private final ConceptCatalogService conceptCatalogService;
 
     public ConceptController(
             ConceptService conceptService,
-            LessonService lessonService,
-            ConceptCatalogService conceptCatalogService
-    ) {
+            LessonService lessonService
+    )
+    {
         this.conceptService = conceptService;
         this.lessonService = lessonService;
-        this.conceptCatalogService = conceptCatalogService;
     }
 
-    @GetMapping
-    public List<ConceptWithLessonResponse> getAllConcepts(
-            @RequestParam(defaultValue = "en") String language
-    ) {
-        return conceptCatalogService.getAllConcepts(language);
-    }
+//    @GetMapping
+//    public List<ConceptWithLessonResponse> getAllConcepts(
+//            @RequestParam(defaultValue = "en") String language
+//    ) {
+//        return conceptCatalogService.getAllConcepts(language);
+//    }
 
     @GetMapping("/{conceptId}")
     public ConceptResponse getConcept(
