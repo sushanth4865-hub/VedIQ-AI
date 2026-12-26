@@ -27,7 +27,7 @@ public class LessonService {
                         languageCode
                 )
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
+                        new NotFoundException(
                                 "Published lesson not found for concept: " + conceptId
                         )
                 );
