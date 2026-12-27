@@ -1,0 +1,45 @@
+<article class="chapter" [class.open]="expanded()">
+
+  <h2>
+    <button
+      type="button"
+      class="chapter-header"
+      [id]="'chapter-header-' + chapter().id"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-controls]="'chapter-panel-' + chapter().id"
+      (click)="toggle()">
+
+      <span class="heading">
+        <span class="chapter-number">Chapter {{ chapter().chapterNumber }}</span>
+        <span class="chapter-title">{{ chapter().title }}</span>
+      </span>
+
+      <span class="chevron" aria-hidden="true">⌄</span>
+
+    </button>
+  </h2>
+
+  <div
+    class="panel"
+    role="region"
+    [id]="'chapter-panel-' + chapter().id"
+    [attr.aria-labelledby]="'chapter-header-' + chapter().id"
+    [attr.inert]="expanded() ? null : ''">
+
+    <div class="panel-clip">
+      <div class="panel-content">
+
+        @if (chapter().description) {
+          <p class="description">{{ chapter().description }}</p>
+        }
+
+        @if (opened()) {
+          <app-concept-list [chapterId]="chapter().id" />
+        }
+
+      </div>
+    </div>
+
+  </div>
+
+</article>

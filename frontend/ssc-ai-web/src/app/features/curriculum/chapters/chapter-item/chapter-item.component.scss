@@ -1,0 +1,94 @@
+:host {
+  display: block;
+}
+
+.chapter {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: border-color 0.3s ease;
+
+  &.open {
+    border-color: var(--color-primary);
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.chapter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 24px;
+
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.heading {
+  display: grid;
+  gap: 6px;
+}
+
+.chapter-number {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.chapter-title {
+  color: var(--color-text);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.chevron {
+  color: var(--color-text-muted);
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+
+  .open & {
+    transform: rotate(180deg);
+  }
+}
+
+// animating the grid row from 0fr to 1fr animates to the content's own height
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+
+  .open & {
+    grid-template-rows: 1fr;
+  }
+}
+
+.panel-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel-content {
+  padding: 0 24px 24px;
+}
+
+.description {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter,
+  .chevron,
+  .panel {
+    transition: none;
+  }
+}

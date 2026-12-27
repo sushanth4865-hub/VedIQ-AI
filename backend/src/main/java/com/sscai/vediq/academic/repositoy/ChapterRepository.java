@@ -9,4 +9,6 @@ public interface ChapterRepository extends JpaRepository<Chapter, Long> {
     List<Chapter> findBySubjectIdAndActiveTrueOrderByChapterNumberAsc(
             Long subjectId
     );
+
+    boolean existsByIdAndActiveTrue(Long id);
 }

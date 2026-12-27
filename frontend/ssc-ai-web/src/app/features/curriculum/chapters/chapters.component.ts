@@ -6,6 +6,7 @@ import { catchError, map, of, startWith, switchMap } from 'rxjs';
 
 import type { Chapter } from '../models/chapter.model';
 import { CurriculumService } from '../service/curriculum.service';
+import { ChapterItemComponent } from './chapter-item/chapter-item.component';
 
 type ChaptersState =
   | { readonly status: 'loading' }
@@ -16,7 +17,7 @@ type ChaptersState =
 @Component({
   selector: 'app-chapters',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, ChapterItemComponent],
   templateUrl: './chapters.component.html',
   styleUrl: './chapters.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

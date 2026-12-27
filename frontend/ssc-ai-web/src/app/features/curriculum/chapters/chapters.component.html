@@ -26,12 +26,8 @@
       @case ('loaded') {
         <ol class="chapter-list">
           @for (chapter of current.chapters; track chapter.id) {
-            <li class="chapter">
-              <span class="chapter-number">Chapter {{ chapter.chapterNumber }}</span>
-              <h2>{{ chapter.title }}</h2>
-              @if (chapter.description) {
-                <p>{{ chapter.description }}</p>
-              }
+            <li>
+              <app-chapter-item [chapter]="chapter" />
             </li>
           } @empty {
             <li class="message">Chapters are coming soon.</li>

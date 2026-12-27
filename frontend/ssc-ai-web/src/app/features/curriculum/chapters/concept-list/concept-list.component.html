@@ -1,0 +1,37 @@
+@let current = state();
+
+@switch (current.status) {
+
+  @case ('loading') {
+    <p class="message" role="status">Loading concepts...</p>
+  }
+
+  @case ('error') {
+    <p class="message" role="alert">
+      We could not load the concepts. Please refresh the page.
+    </p>
+  }
+
+  @case ('loaded') {
+    <ul class="concepts">
+      @for (concept of current.concepts; track concept.id) {
+        <li class="concept" [class.coming-soon]="!concept.available">
+          <div class="concept-heading">
+            <h3>{{ concept.title }}</h3>
+            @if (!concept.available) {
+              <span class="badge">Coming soon</span>
+            } @else if (concept.estimatedLearningMinutes) {
+              <span class="minutes">{{ concept.estimatedLearningMinutes }} min</span>
+            }
+          </div>
+          @if (concept.summary) {
+            <p>{{ concept.summary }}</p>
+          }
+        </li>
+      } @empty {
+        <li class="message">Concepts are coming soon.</li>
+      }
+    </ul>
+  }
+
+}

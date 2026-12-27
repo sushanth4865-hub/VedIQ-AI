@@ -40,6 +40,9 @@ public class Concept {
     @Column(nullable = false)
     private boolean active = true;
 
+    @Column(nullable = false)
+    private boolean available = false;
+
     protected Concept() {
     }
 
@@ -89,5 +92,9 @@ public class Concept {
 
     public boolean isActive() {
         return active;
+    }
+
+    public boolean isAvailable() {
+        return available;
     }
 }

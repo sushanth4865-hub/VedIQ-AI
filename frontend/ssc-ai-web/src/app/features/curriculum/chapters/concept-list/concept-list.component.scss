@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.concepts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.concept {
+  padding: 16px;
+  background: var(--color-surface);
+  border-radius: 10px;
+
+  p {
+    margin: 8px 0 0;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+}
+
+.coming-soon {
+  background: none;
+  border: 1px dashed var(--color-border);
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.concept-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+
+  h3 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1rem;
+  }
+}
+
+.minutes,
+.message {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
